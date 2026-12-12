@@ -4,12 +4,22 @@ import java.util.Objects;
 
 public class TimeOfDay implements Comparable<TimeOfDay> {
 
+    private static final int DAY_START_HOUR = 0;
+    private static final int DAY_END_HOUR = 23;
+
+    private static final int TIME_START_MINUTES = 0;
+    private static final int TIME_END_MINUTES = 59;
+
     //часы (от 0 до 23)
     private int hours;
     //минуты (от 0 до 59)
     private int minutes;
 
     public TimeOfDay(int hours, int minutes) {
+        if (!isDayTime(hours)
+                || !areCurrectMinutes(minutes)){
+            return;
+        }
         this.hours = hours;
         this.minutes = minutes;
     }
@@ -39,5 +49,15 @@ public class TimeOfDay implements Comparable<TimeOfDay> {
 
     public int getMinutes() {
         return minutes;
+    }
+
+    private boolean isDayTime(int hours){
+        return ((hours >= DAY_START_HOUR)
+                && (hours <= DAY_END_HOUR));
+    }
+
+    private boolean areCurrectMinutes(int minutes){
+        return ((minutes >= TIME_START_MINUTES)
+                && (minutes <= TIME_END_MINUTES));
     }
 }
