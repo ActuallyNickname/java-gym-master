@@ -16,12 +16,9 @@ public class TimeOfDay implements Comparable<TimeOfDay> {
     private int minutes;
 
     public TimeOfDay(int hours, int minutes) {
-        if (!isDayTime(hours)
-                || !areCurrectMinutes(minutes)){
-            return;
-        }
-        this.hours = hours;
-        this.minutes = minutes;
+        this.minutes = minutes % TIME_END_MINUTES;
+        int hoursFromMins = minutes / TIME_END_MINUTES;
+        this.hours = (hours + hoursFromMins) % DAY_END_HOUR;
     }
 
     @Override

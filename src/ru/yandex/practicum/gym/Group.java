@@ -1,5 +1,7 @@
 package ru.yandex.practicum.gym;
 
+import java.util.Objects;
+
 public class Group {
     //название группы
     private String title;
@@ -12,6 +14,22 @@ public class Group {
         this.title = title;
         this.age = age;
         this.duration = duration;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null ||
+                (obj.getClass() != this.getClass())) return false;
+        Group groupWrapperObj = (Group) obj;
+        return Objects.equals(title, groupWrapperObj.title)
+                && Objects.equals(age, groupWrapperObj.age)
+                && Objects.equals(duration, groupWrapperObj.duration);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(title, age, duration);
     }
 
     public String getTitle() {
