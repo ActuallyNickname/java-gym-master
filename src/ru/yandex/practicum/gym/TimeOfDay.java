@@ -48,6 +48,18 @@ public class TimeOfDay implements Comparable<TimeOfDay> {
         return minutes;
     }
 
+    public static TimeOfDay max(TimeOfDay t1, TimeOfDay t2){
+        if (t1.getHours() >= t2.getHours()) return t1;
+        else if (t1.getMinutes() >= t2.getMinutes()) return t1;
+        else return t2;
+    }
+
+    public static TimeOfDay min(TimeOfDay t1, TimeOfDay t2){
+        if (t1.getHours() <= t2.getHours()) return t1;
+        else if (t1.getMinutes() <= t2.getMinutes()) return t1;
+        else return t2;
+    }
+
     private boolean isDayTime(int hours){
         return ((hours >= DAY_START_HOUR)
                 && (hours <= DAY_END_HOUR));

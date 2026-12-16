@@ -13,18 +13,26 @@ public class Timetable {
     // модели обработки дубликаты (Если говорить про MVC)
     private HashSet<TrainingSession>[][] timetable;
 
-    public Timetable (int startWorkingDayTime,
-                      int endWorkingDayTime, int slotTime,
+    TimeOfDay startWorkingDayTime;
+    TimeOfDay endWorkingDayTime;
+    int slotTime;
+
+    public Timetable (TimeOfDay startWorkingDayTime,
+                      TimeOfDay endWorkingDayTime, int slotTime,
                       TimetableType type){
-        // валидация разницы старт и енд и слот не ноль
+        if (slotTime == 0) return;
+
+        this.startWorkingDayTime = TimeOfDay.max(startWorkingDayTime, endWorkingDayTime);
+        this.endWorkingDayTime = TimeOfDay.min(startWorkingDayTime, endWorkingDayTime);
+        this.slotTime = slotTime;
+
         timetable = new HashSet[type.getSectionsCount()]
-                [getSlots(startWorkingDayTime,
-                endWorkingDayTime, slotTime)];
+                [getSlots()];
     }
 
-    private int getSlots(int startWorkDayTime,
-                         int endWorkingDayTime, int slotTime) {
-        return Math.abs(endWorkingDayTime - startWorkDayTime) / slotTime;
+    private int getSlots() {
+        return Math.abs(endWorkingDayTime.getHours() -
+                startWorkingDayTime.getHours()) / slotTime;
     }
 
 
@@ -34,20 +42,20 @@ public class Timetable {
         int day = trainingSession.getDayOfWeek().getAsArrayIndex();
         // для слота [...][n] будем считать слот
         // как целое от делимого на slotTime
-        int slot = trainingSession.getTimeOfDay();
+        int slot = (trainingSession.getTimeOfDay().getHours() -
+                startWorkingDayTime.getHours()) / slotTime;
 
         timetable[day][slot].add(trainingSession);
     }
 
     public HashSet<TrainingSession>[] getTrainingSessionsForDay(DayOfWeek dayOfWeek) {
-        //как реализовать, тоже непонятно, но сложность должна быть О(1)
         return timetable[dayOfWeek.getAsArrayIndex()];
     }
 
     public HashSet<TrainingSession> getTrainingSessionsForDayAndTime(DayOfWeek dayOfWeek, TimeOfDay timeOfDay) {
-        //как реализовать, тоже непонятно, но сложность должна быть О(1)
         int day = dayOfWeek.getAsArrayIndex();
-        int slot = timeOfDay;
+        int slot = (timeOfDay.getHours()  -
+                startWorkingDayTime.getHours()) / slotTime;
         return timetable[day][slot];
     }
 }
