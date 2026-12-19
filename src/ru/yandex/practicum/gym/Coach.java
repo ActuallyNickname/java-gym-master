@@ -11,6 +11,8 @@ public class Coach {
     //отчество
     private String middleName;
 
+    private int trainingCount;
+
     public Coach(String surname, String name, String middleName) {
         this.surname = surname;
         this.name = name;
@@ -40,5 +42,14 @@ public class Coach {
 
     public String getMiddleName() {
         return middleName;
+    }
+
+    public int getTrainingCount() {
+        return trainingCount;
+    }
+
+    public Coach setTraining(){
+        this.trainingCount++;
+        return this;
     }
 }

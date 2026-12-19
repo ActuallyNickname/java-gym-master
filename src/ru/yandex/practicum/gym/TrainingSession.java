@@ -15,7 +15,7 @@ public class TrainingSession {
 
     public TrainingSession(Group group, Coach coach, DayOfWeek dayOfWeek, TimeOfDay timeOfDay) {
         this.group = group;
-        this.coach = coach;
+        this.coach = coach.setTraining();
         this.dayOfWeek = dayOfWeek;
         this.timeOfDay = timeOfDay;
     }

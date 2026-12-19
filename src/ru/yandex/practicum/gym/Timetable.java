@@ -48,6 +48,7 @@ public class Timetable {
             timetable[day][slot] = new HashSet<>();
         }
         timetable[day][slot].add(trainingSession);
+        trainingStaff.addNewbie(trainingSession.getCoach());
     }
 
     public LinkedList<TrainingSession> getTrainingSessionsForDay(DayOfWeek dayOfWeek) {
@@ -74,5 +75,13 @@ public class Timetable {
         if (sessions == null) {
             return timetable[day][slot] = new HashSet<>();
         } else return sessions;
+    }
+
+
+    public void getCountByCoaches(){
+        for (Map.Entry<String, Coach> member : trainingStaff.getAll().entrySet()) {
+            System.out.printf("%s -- записан на %d тренировок",
+                    member.getKey(), member.getValue().getTrainingCount());
+        }
     }
 }
