@@ -3,19 +3,21 @@ package ru.yandex.practicum.gym;
 import java.util.*;
 
 public class Timetable {
-    // "Не забудьте учесть, что в одно время может
-    // начинаться сразу несколько тренировок!"
-    // 1. HashSet для измежания коллизий и быстродействия
-    // буду пользоваться двумерным массивом --
-    // 2. ограничений по памяти нет,
-    // + ну и это же расписание: по идее могут быть заняты все слоты
-    // 3. Set поможет исключить на уровне
-    // модели обработки дубликаты (Если говорить про MVC)
-    private HashSet<TrainingSession>[][] timetable;
 
-    TimeOfDay startWorkingDayTime;
-    TimeOfDay endWorkingDayTime;
-    int slotTime;
+    private HashSet<TrainingSession>[][] timetable;
+    private TimeOfDay startWorkingDayTime;
+    private TimeOfDay endWorkingDayTime;
+    private int slotTime;
+
+    private TrainingStaff<Coach> trainingStaff = new TrainingStaff<>();
+
+    public Timetable(){
+        this.startWorkingDayTime = new TimeOfDay(0,0);
+        this.endWorkingDayTime = new TimeOfDay(23,59);
+        this.slotTime = 1;
+
+        timetable = new HashSet[TimetableType.WEEK.getSectionsCount()] [getSlotsCount()];
+    }
 
     public Timetable (TimeOfDay startWorkingDayTime,
                       TimeOfDay endWorkingDayTime, int slotTime,
@@ -26,36 +28,51 @@ public class Timetable {
         this.endWorkingDayTime = TimeOfDay.min(startWorkingDayTime, endWorkingDayTime);
         this.slotTime = slotTime;
 
-        timetable = new HashSet[type.getSectionsCount()]
-                [getSlots()];
+        timetable = new HashSet[type.getSectionsCount()] [getSlotsCount()];
     }
 
-    private int getSlots() {
-        return Math.abs(endWorkingDayTime.getHours() -
-                startWorkingDayTime.getHours()) / slotTime;
+    private int getSlotsCount() {
+        return getSlotIndex(startWorkingDayTime, endWorkingDayTime);
+    }
+
+    private int getSlotIndex(TimeOfDay t1,
+                             TimeOfDay t2){
+        return Math.abs(t1.getHours() - t2.getHours()) / slotTime;
     }
 
 
     public void addNewTrainingSession(TrainingSession trainingSession) {
-        // для дня [n][...] будем брать поле
-        // index класса enum DayOfWeek
         int day = trainingSession.getDayOfWeek().getAsArrayIndex();
-        // для слота [...][n] будем считать слот
-        // как целое от делимого на slotTime
-        int slot = (trainingSession.getTimeOfDay().getHours() -
-                startWorkingDayTime.getHours()) / slotTime;
-
+        int slot = getSlotIndex(trainingSession.getTimeOfDay(), startWorkingDayTime);
+        if (timetable[day][slot] == null){
+            timetable[day][slot] = new HashSet<>();
+        }
         timetable[day][slot].add(trainingSession);
     }
 
-    public HashSet<TrainingSession>[] getTrainingSessionsForDay(DayOfWeek dayOfWeek) {
-        return timetable[dayOfWeek.getAsArrayIndex()];
+    public LinkedList<TrainingSession> getTrainingSessionsForDay(DayOfWeek dayOfWeek) {
+        int day = dayOfWeek.getAsArrayIndex();
+
+        LinkedList<TrainingSession> result = new LinkedList<>();
+        for (HashSet<TrainingSession> daySessions : timetable[day]) {
+            if (daySessions == null) continue;
+            for (TrainingSession training : daySessions) {
+                if (training != null){
+                    result.add(training);
+                }
+            }
+
+        }
+        return result;
     }
 
     public HashSet<TrainingSession> getTrainingSessionsForDayAndTime(DayOfWeek dayOfWeek, TimeOfDay timeOfDay) {
         int day = dayOfWeek.getAsArrayIndex();
-        int slot = (timeOfDay.getHours()  -
-                startWorkingDayTime.getHours()) / slotTime;
-        return timetable[day][slot];
+        int slot =  getSlotIndex(timeOfDay, startWorkingDayTime);
+
+        HashSet<TrainingSession> sessions = timetable[day][slot];
+        if (sessions == null) {
+            return timetable[day][slot] = new HashSet<>();
+        } else return sessions;
     }
 }

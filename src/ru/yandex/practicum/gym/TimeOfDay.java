@@ -4,11 +4,13 @@ import java.util.Objects;
 
 public class TimeOfDay implements Comparable<TimeOfDay> {
 
+    private static final int HOURS_PER_DAY = 24;
     private static final int DAY_START_HOUR = 0;
-    private static final int DAY_END_HOUR = 23;
+    private static final int DAY_END_HOUR = HOURS_PER_DAY - 1; //начало с нуля
 
+    private static final int MINUTES_PER_HOUR = 60;
     private static final int TIME_START_MINUTES = 0;
-    private static final int TIME_END_MINUTES = 59;
+    private static final int TIME_END_MINUTES = MINUTES_PER_HOUR - 1; //начало с нуля
 
     //часы (от 0 до 23)
     private int hours;
@@ -16,9 +18,9 @@ public class TimeOfDay implements Comparable<TimeOfDay> {
     private int minutes;
 
     public TimeOfDay(int hours, int minutes) {
-        this.minutes = minutes % TIME_END_MINUTES;
-        int hoursFromMins = minutes / TIME_END_MINUTES;
-        this.hours = (hours + hoursFromMins) % DAY_END_HOUR;
+        this.minutes = minutes % MINUTES_PER_HOUR;
+        int hoursFromMins = minutes / MINUTES_PER_HOUR;
+        this.hours = (hours + hoursFromMins) % HOURS_PER_DAY;
     }
 
     @Override
