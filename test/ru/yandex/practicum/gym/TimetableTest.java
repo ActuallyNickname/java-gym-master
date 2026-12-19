@@ -23,11 +23,11 @@ public class TimetableTest {
         //Проверить, что за понедельник вернулось одно занятие
         LinkedList<TrainingSession> dayTimetable =
                 timetable.getTrainingSessionsForDay(DayOfWeek.MONDAY);
-        Assert.assertEquals(dayTimetable.size(), 1);
+        Assert.assertEquals(1, dayTimetable.size());
         //Проверить, что за вторник не вернулось занятий
         dayTimetable =
                 timetable.getTrainingSessionsForDay(DayOfWeek.TUESDAY);
-        Assert.assertEquals((dayTimetable.isEmpty()), true);
+        Assert.assertEquals(true, dayTimetable.isEmpty());
 
     }
 
@@ -58,7 +58,7 @@ public class TimetableTest {
         // Проверить, что за понедельник вернулось одно занятие
         LinkedList<TrainingSession> dayTimetable =
                 timetable.getTrainingSessionsForDay(DayOfWeek.MONDAY);
-        Assert.assertEquals(dayTimetable.size(), 1);
+        Assert.assertEquals(1, dayTimetable.size());
 
         // Проверить, что за четверг вернулось два занятия
         // в правильном порядке: сначала в 13:00, потом в 20:00
@@ -72,12 +72,12 @@ public class TimetableTest {
             Assert.assertEquals
                     (dayTimetable.removeFirst().getTimeOfDay(), eventAt13And20.removeFirst());
         }
-        Assert.assertEquals(dayTimetable.size(),eventAt13And20.size());
+        Assert.assertEquals(eventAt13And20.size() , dayTimetable.size());
 
         // Проверить, что за вторник не вернулось занятий
         dayTimetable =
                 timetable.getTrainingSessionsForDay(DayOfWeek.TUESDAY);
-        Assert.assertEquals(dayTimetable.isEmpty(), true);
+        Assert.assertEquals(true, dayTimetable.isEmpty());
     }
 
     @Test
@@ -95,12 +95,84 @@ public class TimetableTest {
         HashSet<TrainingSession> dayTimetable =
                 timetable.getTrainingSessionsForDayAndTime
                         (DayOfWeek.MONDAY, new TimeOfDay(13, 0));
-        Assert.assertEquals(dayTimetable.size(), 1);
+        Assert.assertEquals(1, dayTimetable.size());
 
         //Проверить, что за понедельник в 14:00 не вернулось занятий
         dayTimetable =
                 timetable.getTrainingSessionsForDayAndTime
                         (DayOfWeek.MONDAY, new TimeOfDay(14, 0));
-        Assert.assertEquals(dayTimetable.isEmpty(), true);
+        Assert.assertEquals(true, dayTimetable.isEmpty() );
+    }
+
+    @Test
+    void timetableShouldContainTwoRecordsAtTheSameTime(){
+        Timetable timetable = new Timetable();
+
+        Group group1 = new Group("Акробатика для детей", Age.CHILD, 60);
+        Coach coach = new Coach("Васильев", "Николай", "Сергеевич");
+        TrainingSession firstTrainingSession = new TrainingSession(group1, coach,
+                DayOfWeek.MONDAY, new TimeOfDay(13, 0));
+
+        Group group2 = new Group("Водное поло для взрослых", Age.ADULT, 60);
+        TrainingSession secondTrainingSession = new TrainingSession(group2, coach,
+                DayOfWeek.MONDAY, new TimeOfDay(13, 0));
+
+        timetable.addNewTrainingSession(firstTrainingSession);
+        timetable.addNewTrainingSession(secondTrainingSession);
+
+        var currentDaySlot = timetable.getTrainingSessionsForDayAndTime
+                (DayOfWeek.MONDAY, new TimeOfDay(13,0));
+
+        Assert.assertEquals(2, currentDaySlot.size());
+    }
+
+    @Test
+    void falseToAddCurruptedTrainingSession(){
+        Timetable timetable = new Timetable();
+
+        Coach coach = new Coach("Васильев", "Николай", "Сергеевич");
+        TrainingSession secondTrainingSession = new TrainingSession(null, coach,
+                DayOfWeek.MONDAY, new TimeOfDay(13, 0));
+
+        Assert.assertEquals(false, timetable.addNewTrainingSession(secondTrainingSession));
+    }
+
+    private static Timetable eventsTimetableForCoachesCheck(){
+        Timetable timetable = new Timetable();
+
+        Group group1 = new Group("Акробатика для детей", Age.CHILD, 60);
+        Coach coach = new Coach("Васильев", "Николай", "Сергеевич");
+        TrainingSession firstTrainingSession = new TrainingSession(group1, coach,
+                DayOfWeek.MONDAY, new TimeOfDay(13, 0));
+
+        Group group2 = new Group("Водное поло для взрослых", Age.ADULT, 60);
+        TrainingSession secondTrainingSession = new TrainingSession(group2, coach,
+                DayOfWeek.MONDAY, new TimeOfDay(13, 0));
+
+        timetable.addNewTrainingSession(firstTrainingSession);
+        timetable.addNewTrainingSession(secondTrainingSession);
+
+        return timetable;
+    }
+
+    @Test
+    void allUniqueCoachesEvents(){
+        Timetable timetable = eventsTimetableForCoachesCheck();
+
+        var trainingStaff =
+                eventsTimetableForCoachesCheck().getTrainingStaff();
+
+        Assert.assertEquals(1, trainingStaff.getAll().size());
+    }
+
+    @Test
+    void correctCoachTrainingsCount(){
+        Timetable timetable = eventsTimetableForCoachesCheck();
+
+        var trainingStaff =
+                eventsTimetableForCoachesCheck().getTrainingStaff();
+        Coach c =  trainingStaff.getCoach("Васильев Николай Сергеевич");
+
+        Assert.assertEquals(2, c.getTrainingCount());
     }
 }

@@ -46,7 +46,7 @@ public class Timetable {
 
 
     public boolean addNewTrainingSession(TrainingSession trainingSession) {
-        if (trainingSession == null || trainingSession.isCo rrupted()) return false;
+        if (trainingSession == null || trainingSession.isCorrupted()) return false;
 
         int day = trainingSession.getDayOfWeek().getAsArrayIndex();
         int slot = getSlotIndex(trainingSession.getTimeOfDay(), startWorkingDayTime);
