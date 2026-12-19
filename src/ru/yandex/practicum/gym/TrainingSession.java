@@ -51,4 +51,11 @@ public class TrainingSession {
     public TimeOfDay getTimeOfDay() {
         return timeOfDay;
     }
+
+    public boolean isCorrupted(){
+        return  (this.group == null)
+                || (this.coach == null)
+                || (this.dayOfWeek == null)
+                || (this.timeOfDay == null);
+    }
 }

@@ -15,9 +15,12 @@ public class TrainingStaff<T extends Coach> {
     }
 
     private String createKey(T c){
-        return (c.getSurname() + c.getName() + c.getMiddleName());
+        return (c.getSurname() + " " + c.getName() + " " + c.getMiddleName());
     }
 
+    public T getCoach(String c){
+        return staff.get(c);
+    }
 
     public void addNewbie(T c){
          staff.put(

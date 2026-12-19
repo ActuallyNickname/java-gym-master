@@ -40,15 +40,21 @@ public class Timetable {
         return Math.abs(t1.getHours() - t2.getHours()) / slotTime;
     }
 
+    public TrainingStaff<Coach> getTrainingStaff(){
+        return this.trainingStaff;
+    }
 
-    public void addNewTrainingSession(TrainingSession trainingSession) {
+
+    public boolean addNewTrainingSession(TrainingSession trainingSession) {
+        if (trainingSession == null || trainingSession.isCo rrupted()) return false;
+
         int day = trainingSession.getDayOfWeek().getAsArrayIndex();
         int slot = getSlotIndex(trainingSession.getTimeOfDay(), startWorkingDayTime);
         if (timetable[day][slot] == null){
             timetable[day][slot] = new HashSet<>();
         }
-        timetable[day][slot].add(trainingSession);
         trainingStaff.addNewbie(trainingSession.getCoach());
+        return timetable[day][slot].add(trainingSession);
     }
 
     public LinkedList<TrainingSession> getTrainingSessionsForDay(DayOfWeek dayOfWeek) {
@@ -78,7 +84,7 @@ public class Timetable {
     }
 
 
-    public void getCountByCoaches(){
+    public void printCountByCoaches(){
         for (Map.Entry<String, Coach> member : trainingStaff.getAll().entrySet()) {
             System.out.printf("%s -- записан на %d тренировок",
                     member.getKey(), member.getValue().getTrainingCount());
