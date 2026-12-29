@@ -5,11 +5,11 @@ public enum TimetableType {
 
     private final int sections;
 
-    TimetableType(int sections){
+    TimetableType(int sections) {
         this.sections = sections;
     }
 
-    public int getSectionsCount(){
+    public int getSectionsCount() {
         return this.sections;
     }
 }

@@ -48,7 +48,7 @@ public class Coach {
         return trainingCount;
     }
 
-    public Coach setTraining(){
+    public Coach setTraining() {
         this.trainingCount++;
         return this;
     }

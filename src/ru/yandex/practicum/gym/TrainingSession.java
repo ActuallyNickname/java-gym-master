@@ -22,13 +22,17 @@ public class TrainingSession {
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {return true;}
+        if (this == obj) {
+            return true;
+        }
         if ((obj == null) ||
-                (this.getClass() != obj.getClass())) {return false;}
+                (this.getClass() != obj.getClass())) {
+            return false;
+        }
 
         TrainingSession trainingSessionWrapperObj = (TrainingSession) obj;
         return (Objects.equals(coach, trainingSessionWrapperObj.coach)
-        && Objects.equals(group, trainingSessionWrapperObj.group));
+                && Objects.equals(group, trainingSessionWrapperObj.group));
     }
 
     @Override
@@ -52,8 +56,8 @@ public class TrainingSession {
         return timeOfDay;
     }
 
-    public boolean isCorrupted(){
-        return  (this.group == null)
+    public boolean isCorrupted() {
+        return (this.group == null)
                 || (this.coach == null)
                 || (this.dayOfWeek == null)
                 || (this.timeOfDay == null);
