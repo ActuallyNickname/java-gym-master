@@ -5,7 +5,6 @@ import java.util.*;
 public class TrainingStaff<T extends Coach> {
 
     private Map<String, T> staff = new HashMap<>();
-    
 
     public TrainingStaff() {
     }
